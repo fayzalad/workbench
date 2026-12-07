@@ -964,6 +964,7 @@
     return { encode };
   })();
   window.__QR = QR; // exposed for the self-test
+  Workbench.qr = QR;
 
   register({
     id: 'qr', cat: 'utils', name: 'QR Code Generator', abbr: 'QR', keys: 'qr code link wifi barcode generate',
@@ -1090,4 +1091,8 @@
       if (ctx.files) inspect(ctx.files[0]);
     },
   });
+
+  // shared with the other tool files
+  Object.assign(Workbench, { IMG_ACCEPT, FORMATS, EXT, canEncode, loadBitmap, drawCanvas, toBlob, imgFromBlob, thumb, b64enc, b64dec, hex,
+    parseColor, toHex, toHsl, lum, randInt, nice, imagesToPdf, preloadText, loadTextBtn, batchImages, detect });
 })();

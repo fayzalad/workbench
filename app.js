@@ -125,12 +125,18 @@
 
   // ---------- registry ----------
   const CATS = [
-    { id: 'images', name: 'Images', color: '#0ea5e9', blurb: 'Compress, convert, resize and clean up photos.' },
-    { id: 'text', name: 'Text', color: '#a855f7', blurb: 'Count, clean, compare and transform text.' },
-    { id: 'dev', name: 'Developer', color: '#f97316', blurb: 'Formatters, encoders, hashes and decoders.' },
-    { id: 'design', name: 'Design', color: '#ec4899', blurb: 'Colors, contrast and CSS gradients.' },
-    { id: 'utils', name: 'Utilities', color: '#22c55e', blurb: 'Converters, calculators and QR codes.' },
-    { id: 'security', name: 'Security', color: '#eab308', blurb: 'Passwords and private file checks.' },
+    { id: 'images', name: 'Images', color: '#0ea5e9', blurb: 'Compress, convert, resize, edit and clean up photos.' },
+    { id: 'pdf', name: 'PDF', color: '#ef4444', blurb: 'Merge, split, organize, sign and number PDFs.' },
+    { id: 'text', name: 'Text', color: '#a855f7', blurb: 'Write, count, clean, compare and transform text.' },
+    { id: 'data', name: 'Data', color: '#14b8a6', blurb: 'View, clean, chart and convert CSV, JSON, YAML and XML.' },
+    { id: 'dev', name: 'Developer', color: '#f97316', blurb: 'Formatters, encoders, hashes, decoders and references.' },
+    { id: 'design', name: 'Design', color: '#ec4899', blurb: 'Colors, palettes, shadows, gradients and type.' },
+    { id: 'files', name: 'Files', color: '#64748b', blurb: 'ZIP, rename, compare and inspect files.' },
+    { id: 'media', name: 'Media', color: '#8b5cf6', blurb: 'Trim audio, grab video frames, make GIFs, record.' },
+    { id: 'social', name: 'Social', color: '#f43f5e', blurb: 'Post sizes, character limits, captions and hashtags.' },
+    { id: 'business', name: 'Business', color: '#0284c7', blurb: 'Invoices, receipts, quotes and money maths.' },
+    { id: 'utils', name: 'Utilities', color: '#22c55e', blurb: 'Calculators, converters, dates, timers and QR codes.' },
+    { id: 'security', name: 'Security', color: '#eab308', blurb: 'Passwords, 2FA codes, encryption and redaction.' },
   ];
   const CAT = Object.fromEntries(CATS.map((c) => [c.id, c]));
   const TOOLS = [];
@@ -191,10 +197,21 @@
   function suggestFor(file) {
     const ty = file.type || '';
     const n = file.name.toLowerCase();
-    if (ty.startsWith('image/')) return ['img-compress', 'img-convert', 'img-resize', 'img-rotate', 'img-strip', 'img-pdf'];
-    if (ty === 'application/json' || n.endsWith('.json')) return ['json', 'file-info', 'hash'];
-    if (ty.startsWith('text/') || /\.(txt|md|csv|log|js|ts|css|html|xml|yml|yaml)$/.test(n)) return ['word-count', 'text-clean', 'case', 'file-info', 'hash'];
-    return ['file-info', 'hash', 'base64'];
+    const ids = (() => {
+      if (ty.startsWith('image/')) return ['img-compress', 'img-convert', 'img-resize', 'img-crop', 'img-adjust', 'img-strip', 'exif', 'img-pdf', 'social-resize', 'img-watermark', 'favicon', 'img-colors'];
+      if (ty === 'application/pdf' || n.endsWith('.pdf')) return ['pdf-merge', 'pdf-split', 'pdf-organize', 'pdf-extract', 'pdf-numbers', 'pdf-watermark', 'pdf-sign', 'pdf-meta'];
+      if (/\.(csv|tsv)$/.test(n) || ty === 'text/csv') return ['csv-view', 'csv-clean', 'csv-chart', 'csv-json'];
+      if (ty === 'application/json' || n.endsWith('.json')) return ['json', 'csv-json', 'yaml', 'json-ts'];
+      if (/\.(ya?ml)$/.test(n)) return ['yaml', 'json'];
+      if (/\.xml$/.test(n)) return ['xml'];
+      if (/\.zip$/.test(n) || /zip/.test(ty)) return ['unzip', 'file-info'];
+      if (/\.md$/.test(n)) return ['markdown', 'word-count'];
+      if (ty.startsWith('audio/')) return ['audio-trim', 'audio-volume', 'audio-info'];
+      if (ty.startsWith('video/')) return ['video-frames', 'video-gif', 'video-audio', 'video-sheet'];
+      if (ty.startsWith('text/') || /\.(txt|log|js|ts|css|html)$/.test(n)) return ['word-count', 'text-clean', 'find-replace', 'case', 'file-info'];
+      return ['file-info', 'hash', 'zip', 'base64'];
+    })();
+    return ids.filter((id) => TOOL[id]);
   }
   let pending = null; // files handed from the home drop to the next tool opened
   function universalDrop() {

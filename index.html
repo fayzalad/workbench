@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbench</title>
+<meta name="claude:search" content="Workbench is a toolbox of 27 small tools that run in the page: compress, convert and resize images, make PDFs from photos, count words, format JSON, test regex, make QR codes and passwords, convert units and colors. Pick a tool from the sidebar or search, drop a file, and save the result. Similar to online tool collections like iLoveIMG or CyberChef.">
+<meta name="description" content="Everyday tools for images, text, code and more. Everything runs on this device.">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121413" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-256.png">
+<script>
+  // Apply the saved theme before first paint so the page never flashes white.
+  (function () {
+    var t = 'auto';
+    try { t = localStorage.getItem('workbench_theme') || 'auto'; } catch (e) {}
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#" aria-label="Workbench home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M8 11h16M8 16h10M8 21h13" stroke="var(--accent-ink)" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <span>Workbench</span>
+  </a>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="q" type="search" placeholder="Search tools" autocomplete="off" aria-label="Search tools" aria-controls="results">
+    <kbd class="hint">Ctrl K</kbd>
+    <ul id="results" role="listbox" hidden></ul>
+  </div>
+  <button id="theme" class="theme-btn" type="button" aria-label="Theme"></button>
+</header>
+<nav id="nav" class="nav" aria-label="Categories"></nav>
+<main id="main" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+<script src="tools.js"></script>
+<script>Workbench.start();</script>
+</body>
+</html>
